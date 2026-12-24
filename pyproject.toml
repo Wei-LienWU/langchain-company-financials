@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-company-financials"
+version = "0.1.0"
+description = "LangChain tools for company financial statements: Japan (EDINET), South Korea (DART), Taiwan (MOPS), US SEC filings and seven European company registers, private companies included, each figure with its filing date."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "WU Capital Limited", email = "contact@tradingagentapp.com" }]
+dependencies = ["langchain-core>=1.0.0,<2.0.0", "httpx>=0.25,<1"]
+keywords = [
+  "langchain", "langchain-tools", "ai-agents", "financial-statements", "annual-accounts", "company-financials",
+  "fundamentals", "private-companies", "company-register", "kyb", "credit-risk", "filing-date", "point-in-time",
+  "edinet", "dart", "mops", "sec-edgar", "mcp",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://www.tradingagentapp.com/fundamentals"
+Documentation = "https://github.com/Wei-LienWU/langchain-company-financials#readme"
+Source = "https://github.com/Wei-LienWU/langchain-company-financials"
+Changelog = "https://github.com/Wei-LienWU/langchain-company-financials/blob/main/CHANGELOG.md"
+"Data licences" = "https://www.tradingagentapp.com/licences"
+
+[dependency-groups]
+test = ["langchain>=1.0,<2", "langchain-tests>=1.0,<2", "pytest>=8", "pytest-asyncio>=1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_company_financials"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/langchain_company_financials", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
